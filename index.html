@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>VOLTA Cola — Sinta a descarga</title>
+  <meta name="description" content="Landing page demonstrativa de uma marca fictícia de refrigerante. Projeto de portfólio, estático e sem coleta de dados.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- Símbolos SVG reutilizáveis (lata e logo originais) -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <linearGradient id="cyl" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".45"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" x2="1">
+      <stop offset="0" stop-color="#8d96a5"/><stop offset=".5" stop-color="#e8ecf2"/><stop offset="1" stop-color="#7c8595"/>
+    </linearGradient>
+  </defs>
+  <symbol id="logo-mark" viewBox="0 0 48 48">
+    <polygon points="24,2 43,13 43,35 24,46 5,35 5,13" class="lm-hex"/>
+    <polygon points="27,8 14,27 22,27 20,40 34,19 25,19" class="lm-bolt"/>
+  </symbol>
+  <symbol id="can" viewBox="0 0 120 260">
+    <rect x="24" y="14" width="72" height="16" rx="6" fill="url(#metal)"/>
+    <rect x="24" y="230" width="72" height="16" rx="6" fill="url(#metal)"/>
+    <rect x="18" y="26" width="84" height="208" rx="16" class="can-body"/>
+    <path d="M18 120 C45 98 75 142 102 116 L102 164 C75 190 45 144 18 168 Z" class="can-band"/>
+    <path d="M18 112 C45 90 75 134 102 108 L102 114 C75 140 45 96 18 118 Z" class="can-accent"/>
+    <polygon points="66,70 44,108 58,108 54,138 80,96 64,96" fill="#fff"/>
+    <text x="60" y="196" text-anchor="middle" class="can-text">VOLTA</text>
+    <rect x="18" y="26" width="84" height="208" rx="16" fill="url(#cyl)"/>
+    <rect x="28" y="40" width="7" height="180" rx="3.5" fill="#fff" opacity=".22"/>
+  </symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="VOLTA Cola — início">
+    <svg class="brand-mark" width="34" height="34"><use href="#logo-mark"/></svg>
+    <span>VOLTA</span>
+  </a>
+  <nav aria-label="Principal">
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#produtos">Sabores</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#campanha">Campanha</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+    </ul>
+  </nav>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orb orb-blue" data-speed="0.15"></div>
+    <div class="orb orb-red" data-speed="-0.1"></div>
+    <div class="grid-lines"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow reveal">Edição demonstrativa 2026</p>
+      <h1 id="hero-title" class="reveal d1">Sinta a <em>descarga.</em></h1>
+      <p class="lead reveal d2">Cola de bolhas finas, sabor ousado e um contraste que acorda qualquer tarde. Gelada, elétrica, inesquecível.</p>
+      <div class="cta-row reveal d3">
+        <a class="btn btn-primary" href="#produtos"><span>Conheça os sabores</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost" href="#campanha">Ver campanha</a>
+      </div>
+    </div>
+    <div class="hero-stage" aria-hidden="true">
+      <div class="ring ring-1"></div><div class="ring ring-2"></div>
+      <svg class="can hero-can can-original" data-speed="-0.06" viewBox="0 0 120 260"><use href="#can"/></svg>
+      <svg class="can hero-can-b can-noir" data-speed="0.08" viewBox="0 0 120 260"><use href="#can"/></svg>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#sobre" aria-label="Rolar para baixo"><span></span></a>
+</section>
+
+<!-- 2. SOBRE -->
+<section class="about" id="sobre" aria-labelledby="about-title">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="blob"></div>
+      <svg class="can about-can can-zero" viewBox="0 0 120 260" aria-hidden="true"><use href="#can"/></svg>
+      <svg class="can about-can-2 can-original" viewBox="0 0 120 260" aria-hidden="true"><use href="#can"/></svg>
+      <div class="stamp" aria-hidden="true"><span>100%<br>gelada</span></div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow reveal">Sobre a marca</p>
+      <h2 id="about-title" class="reveal d1">Uma marca nascida para quebrar o silêncio.</h2>
+      <p class="reveal d2">A VOLTA é uma marca fictícia criada para este estudo de design. Sua ideia é simples: transformar o intervalo do dia em um pequeno evento. Bolhas finas, receita equilibrada e uma identidade que mistura o azul profundo da noite com o vermelho de um letreiro aceso.</p>
+      <p class="reveal d3">Cada lata foi pensada como um objeto de coleção: cilindro limpo, onda de cor e um raio que lembra o instante antes do primeiro gole.</p>
+      <ul class="stats reveal d4">
+        <li><strong data-count="4">0</strong><span>sabores</span></li>
+        <li><strong data-count="12">0</strong><span>bolhas por segundo*</span></li>
+        <li><strong data-count="0">0</strong><span>conservantes artificiais*</span></li>
+      </ul>
+      <p class="tiny reveal">*Dados fictícios, apenas para demonstração.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PRODUTOS -->
+<section class="products" id="produtos" aria-labelledby="prod-title">
+  <div class="section-head">
+    <p class="eyebrow reveal">Linha completa</p>
+    <h2 id="prod-title" class="reveal d1">Escolha a sua <em>carga.</em></h2>
+  </div>
+  <div class="cards">
+    <article class="card reveal" data-tilt>
+      <div class="card-bg card-blue"></div>
+      <svg class="can card-can can-original" viewBox="0 0 120 260" aria-hidden="true"><use href="#can"/></svg>
+      <div class="card-body"><h3>VOLTA Original</h3><p>O clássico: cola equilibrada, doce na medida e final cítrico.</p><span class="tag">350 ml</span></div>
+    </article>
+    <article class="card reveal d1" data-tilt>
+      <div class="card-bg card-black"></div>
+      <svg class="can card-can can-noir" viewBox="0 0 120 260" aria-hidden="true"><use href="#can"/></svg>
+      <div class="card-body"><h3>VOLTA Noir</h3><p>Preta e intensa, com notas de baunilha tostada e muito mais corpo.</p><span class="tag">350 ml</span></div>
+    </article>
+    <article class="card reveal d2" data-tilt>
+      <div class="card-bg card-navy"></div>
+      <svg class="can card-can can-zero" viewBox="0 0 120 260" aria-hidden="true"><use href="#can"/></svg>
+      <div class="card-body"><h3>VOLTA Zero Açúcar</h3><p>Todo o sabor, nenhuma culpa. Leve, crocante e sem açúcar.</p><span class="tag">350 ml</span></div>
+    </article>
+    <article class="card reveal d3" data-tilt>
+      <div class="card-bg card-red"></div>
+      <svg class="can card-can can-cherry" viewBox="0 0 120 260" aria-hidden="true"><use href="#can"/></svg>
+      <div class="card-body"><h3>VOLTA Cereja</h3><p>Edição limitada com cereja intensa e um toque de especiarias.</p><span class="tag">350 ml</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- 4. EXPERIÊNCIA -->
+<section class="experience" id="experiencia" aria-labelledby="exp-title">
+  <div class="exp-bg" aria-hidden="true">
+    <div class="exp-wave w1" data-speed="0.12"></div>
+    <div class="exp-wave w2" data-speed="-0.08"></div>
+    <div class="bubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="exp-text">
+    <p class="eyebrow reveal">Experiência</p>
+    <h2 id="exp-title" class="mega reveal d1" data-speed="0.04">GELE.<br><span>ABRA.</span><br>VIBRE.</h2>
+    <p class="lead reveal d2">Três segundos separam o clique da lata do primeiro gole. Aproveite cada um deles.</p>
+  </div>
+</section>
+
+<!-- 5. CAMPANHA -->
+<section class="campaign" id="campanha" aria-labelledby="camp-title">
+  <div class="camp-grid">
+    <div class="camp-copy">
+      <p class="eyebrow reveal">Conceito de campanha (fictício)</p>
+      <h2 id="camp-title" class="reveal d1">O verão<br>tem <em>voltagem.</em></h2>
+      <p class="reveal d2">Conceito criativo inventado para este portfólio: um layout editorial que mostra como produto, tipografia e movimento se combinam em uma peça publicitária.</p>
+      <a class="btn btn-primary reveal d3" href="#galeria"><span>Ver galeria</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="camp-art reveal" aria-hidden="true">
+      <div class="camp-circle"></div>
+      <svg class="can camp-can-1 can-original" viewBox="0 0 120 260"><use href="#can"/></svg>
+      <svg class="can camp-can-2 can-noir" viewBox="0 0 120 260"><use href="#can"/></svg>
+      <svg class="can camp-can-3 can-cherry" viewBox="0 0 120 260"><use href="#can"/></svg>
+      <svg class="spark s1" width="40" height="40"><use href="#logo-mark"/></svg>
+      <svg class="spark s2" width="28" height="28"><use href="#logo-mark"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 6. GALERIA -->
+<section class="gallery" id="galeria" aria-labelledby="gal-title">
+  <div class="section-head">
+    <p class="eyebrow reveal">Galeria</p>
+    <h2 id="gal-title" class="reveal d1">Composições <em>originais.</em></h2>
+  </div>
+  <div class="gal-grid">
+    <figure class="tile t-a reveal"><div class="tile-in"><svg class="can can-original" viewBox="0 0 120 260" role="img" aria-label="Lata VOLTA Original"><use href="#can"/></svg></div></figure>
+    <figure class="tile t-b reveal d1"><div class="tile-in"><svg class="can can-noir tilt-l" viewBox="0 0 120 260" role="img" aria-label="Lata VOLTA Noir inclinada"><use href="#can"/></svg></div></figure>
+    <figure class="tile t-c reveal d2"><div class="tile-in"><svg class="can can-zero" viewBox="0 0 120 260" role="img" aria-label="Lata VOLTA Zero"><use href="#can"/></svg></div></figure>
+    <figure class="tile t-d reveal"><div class="tile-in"><svg class="can can-cherry tilt-r" viewBox="0 0 120 260" role="img" aria-label="Lata VOLTA Cereja inclinada"><use href="#can"/></svg></div></figure>
+    <figure class="tile t-e reveal d1"><div class="tile-in duo"><svg class="can can-original" viewBox="0 0 120 260" role="img" aria-label="Duas latas"><use href="#can"/></svg><svg class="can can-noir" viewBox="0 0 120 260" aria-hidden="true"><use href="#can"/></svg></div></figure>
+    <figure class="tile t-f reveal d2"><div class="tile-in"><svg class="logo-big" width="120" height="120" role="img" aria-label="Marca VOLTA"><use href="#logo-mark"/></svg></div></figure>
+  </div>
+</section>
+
+</main>
+
+<!-- 7. FOOTER -->
+<footer class="footer">
+  <div class="foot-top">
+    <a class="brand" href="#top" aria-label="VOLTA Cola">
+      <svg class="brand-mark" width="34" height="34"><use href="#logo-mark"/></svg><span>VOLTA</span>
+    </a>
+    <nav aria-label="Rodapé"><ul>
+      <li><a href="#sobre">Sobre</a></li><li><a href="#produtos">Sabores</a></li>
+      <li><a href="#campanha">Campanha</a></li><li><a href="#galeria">Galeria</a></li>
+    </ul></nav>
+    <ul class="foot-inst">
+      <li><a href="#top">Privacidade (demo)</a></li><li><a href="#top">Termos (demo)</a></li><li><a href="#top">Contato (demo)</a></li>
+    </ul>
+    <ul class="social" aria-label="Redes sociais (demonstrativo)">
+      <li><a href="#top" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a></li>
+      <li><a href="#top" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg></a></li>
+      <li><a href="#top" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a></li>
+    </ul>
+  </div>
+  <p class="disclaimer">Projeto independente, fictício e exclusivamente demonstrativo, criado para portfólio. VOLTA Cola não é uma marca real nem tem relação com qualquer empresa existente. Este site não coleta dados dos visitantes.</p>
+  <p class="copy">© 2026 VOLTA Cola (marca fictícia). Todos os direitos reservados ao autor do projeto.</p>
+</footer>
+
+<button class="to-top" id="to-top" aria-label="Voltar ao topo">
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>
