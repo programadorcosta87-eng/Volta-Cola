@@ -11,7 +11,8 @@
   const toTop = $('#to-top');
   const burger = $('#burger');
   const links = $('#nav-links');
-  const parallax = $('.orb[data-speed], .exp-wave[data-speed]');
+  // querySelectorAll é necessário: existem vários elementos com parallax.
+  const parallaxElements = $$('.orb[data-speed], .exp-wave[data-speed]');
   const mobileMenu = window.matchMedia('(max-width: 760px)');
 
   /* Menu móvel com Escape, foco inicial, retorno de foco e contenção por Tab. */
@@ -77,7 +78,7 @@
 
     if (!reduce) {
       const viewportHeight = window.innerHeight;
-      parallax.forEach(element => {
+      parallaxElements.forEach(element => {
         const rect = element.getBoundingClientRect();
         if (rect.bottom < -200 || rect.top > viewportHeight + 200) return;
         const speed = Number.parseFloat(element.dataset.speed);
