@@ -11,7 +11,7 @@
   const toTop = $('#to-top');
   const burger = $('#burger');
   const links = $('#nav-links');
-  const parallax = $$('[data-speed]');
+  const parallax = $('.orb[data-speed], .exp-wave[data-speed]');
   const mobileMenu = window.matchMedia('(max-width: 760px)');
 
   /* Menu móvel com Escape, foco inicial, retorno de foco e contenção por Tab. */
@@ -45,12 +45,12 @@
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && (document.activeElement === first || document.activeElement === burger)) {
+      if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
+      } else if (!event.shiftKey && (document.activeElement === last || document.activeElement === burger)) {
         event.preventDefault();
-        burger.focus();
+        first.focus();
       }
     }
   });
