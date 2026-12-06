@@ -30,8 +30,19 @@ if (/\beval\s*\(|\.innerHTML\b/.test(js)) fail('Uso de eval ou innerHTML detecta
 if (!js.includes('prefers-reduced-motion')) fail('Tratamento de movimento reduzido ausente');
 if (!css.includes('prefers-reduced-motion')) fail('CSS de movimento reduzido ausente');
 
+/* Evita regressão: querySelector retorna um elemento, não uma coleção iterável. */
+if (!/const\s+parallaxElements\s*=\s*\$\$\(/.test(js)) {
+  fail('Elementos de parallax devem ser obtidos com querySelectorAll');
+}
+if (!/parallaxElements\.forEach\(/.test(js)) {
+  fail('Loop dos elementos de parallax ausente');
+}
+if (/const\s+parallax\s*=\s*\$\(/.test(js)) {
+  fail('Parallax usa querySelector singular e pode interromper a execução');
+}
+
 const headers = config.headers?.flatMap(item => item.headers || []) || [];
 for (const name of ['Content-Security-Policy','X-Content-Type-Options','X-Frame-Options','Referrer-Policy','Permissions-Policy']) {
   if (!headers.some(header => header.key === name)) fail('Cabeçalho de segurança ausente: ' + name);
 }
-if (!process.exitCode) console.log('OK: estrutura, âncoras, recursos locais, CSP, cabeçalhos e verificações básicas.');
+if (!process.exitCode) console.log('OK: estrutura, âncoras, recursos locais, CSP, cabeçalhos, parallax e verificações básicas.');
