@@ -1,38 +1,48 @@
-# VOLTA Cola — Landing Page demonstrativa
+# VOLTA Cola — landing page demonstrativa
 
-Projeto **fictício e independente**, feito para portfólio. A marca VOLTA Cola não existe e não tem relação com nenhuma empresa real. Site 100% estático: sem backend, sem banco de dados, sem formulários, sem coleta de dados.
+Projeto fictício e independente para portfólio. VOLTA Cola não representa uma marca real. O site é estático, sem backend, banco de dados, formulários, login ou coleta intencional de dados.
 
-## Arquivos
-- `index.html` — estrutura semântica, CSP, sprite SVG (logo e latas originais)
-- `styles.css` — design, animações, responsividade, `prefers-reduced-motion`
-- `script.js` — menu mobile, progresso de rolagem, reveal, parallax, contadores, tilt
+## Estrutura
+- `index.html`: conteúdo semântico, SVGs originais e CSP de fallback.
+- `styles.css`: identidade visual, responsividade, foco visível e movimento reduzido.
+- `script.js`: menu acessível, progresso de rolagem, botão de topo, reveal, parallax, contadores e tilt.
+- `vercel.json`: cabeçalhos HTTP de segurança.
+- `scripts/check-site.mjs`: verificações estáticas locais e na CI.
+- `.github/workflows/quality.yml`: verificações automáticas em push e pull request.
 
 ## Executar localmente
-Basta abrir `index.html` no navegador. Para servir por HTTP:
-```
+Abra `index.html` diretamente ou execute:
+
+```sh
 python3 -m http.server 8080
 ```
-e acesse http://localhost:8080
 
-## Publicar de graça
-**GitHub Pages:** suba os 4 arquivos para um repositório → Settings → Pages → Branch `main` / pasta `/ (root)`.
-**Vercel:** importe o repositório (Framework: Other, sem build) ou arraste a pasta no painel.
+Acesse http://localhost:8080.
 
-## Bibliotecas
-Nenhuma. HTML, CSS e JavaScript puros. Ícones são SVGs inline próprios. Fontes do sistema (sem requisições externas).
+## Verificações
+Requer Node.js 20 ou superior; nenhuma dependência npm é necessária:
 
-## Imagens e créditos
-Nenhuma imagem externa. Latas, logo e composições da galeria são SVGs originais criados para este projeto.
+```sh
+node --check script.js
+node scripts/check-site.mjs
+git diff --check
+```
 
-## Segurança (checklist)
-- CSP restritiva via `<meta>`: sem scripts/estilos inline, sem origens externas
-- Sem `eval()`, sem `innerHTML`, sem dados de terceiros
-- Sem formulários, login, APIs, cookies ou armazenamento
-- Nenhum link externo (se adicionar, use `rel="noopener noreferrer"`)
-- Dica: no Vercel/Netlify, adicione também `frame-ancestors 'none'` e `X-Content-Type-Options: nosniff` via cabeçalhos
+## Publicação na Vercel
+Importe o repositório na Vercel usando **Other** como framework, sem comando de build e com a raiz do projeto como diretório de saída. O `vercel.json` aplica cabeçalhos HTTP de segurança.
 
-## Personalizar
-- Cores: variáveis em `:root` no `styles.css`
-- Latas: classes `.can-original`, `.can-noir`, `.can-zero`, `.can-cherry` (defina `--can-a/b/c`)
-- Textos: direto no `index.html`
-- Para usar fotos reais próprias ou licenciadas, adicione `<img>` com `loading="lazy"`, `width` e `height` e inclua `img-src 'self'` na CSP (já permitido)
+## Segurança e privacidade
+- Política CSP restritiva; scripts, estilos e recursos locais.
+- Cabeçalhos contra MIME sniffing, clickjacking e vazamento de referrer.
+- Sem `eval()`, `innerHTML`, formulários, cookies, armazenamento local ou requisições externas no código atual.
+- Geolocalização, câmera e microfone permanecem desativados.
+- Nunca inclua credenciais, tokens, arquivos `.env`, dados pessoais ou URLs de sessões privadas no repositório ou em mensagens de commit.
+- O histórico Git deve ser tratado como público e permanente. Se uma URL privada ou credencial já foi publicada, revogue/reinicie o acesso correspondente; remover o texto de um arquivo atual não apaga versões antigas.
+
+## Conteúdo demonstrativo
+Estatísticas e alegações de produto são fictícias e estão identificadas como demonstração. Links de redes sociais, contato, termos e política de privacidade não são apresentados como destinos funcionais enquanto não existirem URLs e documentos reais.
+
+## Personalização
+- Cores: variáveis em `:root` em `styles.css`.
+- Latas: classes `.can-original`, `.can-noir`, `.can-zero` e `.can-cherry`.
+- Textos e seções: `index.html`.
