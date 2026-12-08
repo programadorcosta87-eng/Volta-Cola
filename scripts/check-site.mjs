@@ -26,7 +26,7 @@ for (const match of html.matchAll(/\bhref=["']#([^"']+)["']/g)) {
 for (const match of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)=["']([^"']+)["'][^>]*>/g)) {
   const path = match[1];
   if (/^(?:https?:)?\/\//i.test(path) || path.startsWith('data:') || path.startsWith('#')) continue;
-  const localPath = path.split(/[?#]/)[0].replace(/^\\/+/, '');
+  const localPath = path.split(/[?#]/)[0].replace(/^\/+/, '');
   if (localPath && !existsSync(resolve(localPath))) fail('Recurso local ausente: ' + path);
 }
 for (const match of js.matchAll(/\$\('#([^']+)'\)/g)) {
@@ -78,7 +78,7 @@ if (!csp.includes("default-src 'none'") || !csp.includes("frame-ancestors 'none'
   fail('CSP HTTP deve bloquear por padrão e impedir enquadramento');
 }
 if (/unsafe-inline|unsafe-eval/.test(csp)) fail('CSP HTTP contém exceção insegura');
-if (!headers.some(header => header.key === 'X-Robots-Tag' && /index,\\s*follow/i.test(header.value))) fail('Cabeçalho X-Robots-Tag deve permitir indexação');
+if (!headers.some(header => header.key === 'X-Robots-Tag' && /index,\s*follow/i.test(header.value))) fail('Cabeçalho X-Robots-Tag deve permitir indexação');
 
 if (failures.length) {
   for (const failure of failures) console.error('FAIL:', failure);
