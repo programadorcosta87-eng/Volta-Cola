@@ -38,7 +38,18 @@
         {
           "key": "Strict-Transport-Security",
           "value": "max-age=31536000"
-        },
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "volta-cola.vercel.app"
+        }
+      ],
+      "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "index, follow"
