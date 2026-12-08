@@ -2,8 +2,6 @@
 (() => {
   'use strict';
 
-  // O conteúdo permanece visível caso o JavaScript esteja desativado ou falhe.
-  document.documentElement.classList.add('js');
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (selector, context = document) => context.querySelector(selector);
@@ -173,4 +171,7 @@
       });
     });
   }
+  // Só ativa os estados visuais dependentes de JS após a inicialização completa.
+  // Se ocorrer uma exceção antes daqui, o conteúdo permanece visível.
+  document.documentElement.classList.add('js');
 })();
