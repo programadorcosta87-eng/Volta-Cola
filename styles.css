@@ -69,8 +69,8 @@ h1,h2,h3{line-height:1.02;font-weight:900;letter-spacing:-.02em}
 h2{font-size:clamp(2.2rem,5vw,4.2rem)}
 
 /* Reveal */
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
 
 /* Hero */
@@ -203,10 +203,14 @@ h2{font-size:clamp(2.2rem,5vw,4.2rem)}
   .t-a{grid-column:span 2}
 }
 @media (max-width:760px){
-  .burger{display:block}
-  .nav-links{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:rgba(3,10,43,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);clip-path:circle(0 at calc(100% - 40px) 36px);transition:clip-path .7s var(--ease);visibility:hidden;pointer-events:none}
-  .nav-links.open{clip-path:circle(150% at calc(100% - 40px) 36px);visibility:visible;pointer-events:auto}
-  .nav-links a{font-size:1.8rem;font-weight:900}
+  /* Sem JS, os links continuam acessíveis em uma faixa horizontal rolável. */
+  .nav-links{max-width:calc(100vw - 120px);gap:.75rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{font-size:.72rem}
+  .js .burger{display:block}
+  .js .nav-links{position:fixed;inset:0;max-width:none;overflow:visible;white-space:normal;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:rgba(3,10,43,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);clip-path:circle(0 at calc(100% - 40px) 36px);transition:clip-path .7s var(--ease);visibility:hidden;pointer-events:none}
+  .js .nav-links.open{clip-path:circle(150% at calc(100% - 40px) 36px);visibility:visible;pointer-events:auto}
+  .js .nav-links a{font-size:1.8rem;font-weight:900}
   .hero{align-items:flex-start}
   .stats{gap:1.2rem}
   .foot-top{grid-template-columns:1fr}
