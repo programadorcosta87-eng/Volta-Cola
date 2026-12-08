@@ -42,6 +42,8 @@ if (!html.includes('rel="canonical"') || !html.includes('https://volta-cola.verc
 if (!html.includes('rel="icon"') || !existsSync(resolve('favicon.svg'))) fail('Favicon SVG ausente');
 if (!existsSync(resolve('robots.txt'))) fail('robots.txt ausente');
 if (!html.includes('Content-Security-Policy')) fail('CSP meta ausente');
+if (!/style-src 'self' 'unsafe-inline'/.test(html)) fail('CSP meta deve permitir estilos dinâmicos necessários às animações');
+if (!/script-src 'self'/.test(html)) fail('CSP meta deve restringir scripts à mesma origem');
 if (!html.includes('class="skip-link"')) fail('Link para pular ao conteúdo ausente');
 if (!/<main\b[^>]*\bid=[\"']top[\"'][^>]*\btabindex=[\"']-1[\"']/i.test(html)) fail('Destino do link de pular deve receber foco');
 if (!/document\.documentElement\.classList\.add\(['\"]js['\"]\)/.test(js)) fail('Classe JS para revelar conteúdo progressivamente ausente');
@@ -76,7 +78,10 @@ const csp = headers.find(header => header.key === 'Content-Security-Policy')?.va
 if (!csp.includes("default-src 'none'") || !csp.includes("frame-ancestors 'none'")) {
   fail('CSP HTTP deve bloquear por padrão e impedir enquadramento');
 }
-if (/unsafe-inline|unsafe-eval/.test(csp)) fail('CSP HTTP contém exceção insegura');
+const scriptPolicy = csp.split(';').map(part => part.trim()).find(part => part.startsWith('script-src ')) || '';
+const stylePolicy = csp.split(';').map(part => part.trim()).find(part => part.startsWith('style-src ')) || '';
+if (!scriptPolicy.includes("'self'") || /unsafe-inline|unsafe-eval/.test(scriptPolicy)) fail('CSP HTTP deve manter scripts locais sem código inline ou eval');
+if (!stylePolicy.includes("'self'") || !stylePolicy.includes("'unsafe-inline'")) fail('CSP deve permitir estilos dinâmicos necessários às animações');
 const productionIndexRule = config.headers?.find(rule => rule.has?.some(condition => condition.type === 'host' && condition.value === 'volta-cola.vercel.app'));
 if (!productionIndexRule?.headers?.some(header => header.key === 'X-Robots-Tag' && /index,\s*follow/i.test(header.value))) fail('Indexação deve ser liberada somente no domínio de produção');
 if (headers.some(header => header.key === 'X-Robots-Tag')) fail('X-Robots-Tag não deve ser aplicado globalmente aos previews');
