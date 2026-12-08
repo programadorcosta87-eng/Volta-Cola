@@ -26,7 +26,7 @@ for (const match of html.matchAll(/\bhref=["']#([^"']+)["']/g)) {
 for (const match of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)=["']([^"']+)["'][^>]*>/g)) {
   const path = match[1];
   if (/^(?:https?:)?\/\//i.test(path) || path.startsWith('data:') || path.startsWith('#')) continue;
-  const localPath = path.split(/[?#]/)[0];
+  const localPath = path.split(/[?#]/)[0].replace(/^\/+/, '');
   if (localPath && !existsSync(resolve(localPath))) fail('Recurso local ausente: ' + path);
 }
 for (const match of js.matchAll(/\$\('#([^']+)'\)/g)) {
@@ -37,7 +37,10 @@ if (!/<html\s+lang=["']pt-BR["']/i.test(html)) fail('Idioma do documento deve se
 if (!/<meta\s+name=["']viewport["']/i.test(html)) fail('Meta viewport ausente');
 if (!/<meta\s+name=["']description["']/i.test(html)) fail('Meta description ausente');
 if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) fail('A página está marcada como noindex');
-if (!html.includes('property="og:title"') || !html.includes('property="og:description"')) fail('Metadados Open Graph incompletos');
+if (!html.includes('property="og:title"') || !html.includes('property="og:description"') || !html.includes('property="og:url"')) fail('Metadados Open Graph incompletos');
+if (!html.includes('rel="canonical"') || !html.includes('https://volta-cola.vercel.app/')) fail('URL canônica de produção ausente');
+if (!html.includes('rel="icon"') || !existsSync(resolve('favicon.svg'))) fail('Favicon SVG ausente');
+if (!existsSync(resolve('robots.txt'))) fail('robots.txt ausente');
 if (!html.includes('Content-Security-Policy')) fail('CSP meta ausente');
 if (!html.includes('class="skip-link"')) fail('Link para pular ao conteúdo ausente');
 if (!/<main\b[^>]*\bid=[\"']top[\"'][^>]*\btabindex=[\"']-1[\"']/i.test(html)) fail('Destino do link de pular deve receber foco');
@@ -65,7 +68,8 @@ for (const name of [
   'Permissions-Policy',
   'Strict-Transport-Security',
   'Cross-Origin-Opener-Policy',
-  'Cross-Origin-Resource-Policy'
+  'Cross-Origin-Resource-Policy',
+  'X-Robots-Tag'
 ]) {
   if (!headers.some(header => header.key === name)) fail('Cabeçalho de segurança ausente: ' + name);
 }
@@ -74,6 +78,7 @@ if (!csp.includes("default-src 'none'") || !csp.includes("frame-ancestors 'none'
   fail('CSP HTTP deve bloquear por padrão e impedir enquadramento');
 }
 if (/unsafe-inline|unsafe-eval/.test(csp)) fail('CSP HTTP contém exceção insegura');
+if (!headers.some(header => header.key === 'X-Robots-Tag' && /index,\s*follow/i.test(header.value))) fail('Cabeçalho X-Robots-Tag deve permitir indexação');
 
 if (failures.length) {
   for (const failure of failures) console.error('FAIL:', failure);
