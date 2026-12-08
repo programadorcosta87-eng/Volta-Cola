@@ -136,3 +136,9 @@ Projeto demonstrativo estático. Os links de redes sociais, contato, termos e po
 ---
 
 Desenvolvido de forma independente para fins de estudo, experimentação visual e portfólio.
+
+---
+
+## 👨‍💻 Desenvolvido por
+
+[Adilson Costa](https://github.com/programadorcosta87-eng)
