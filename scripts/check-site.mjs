@@ -98,7 +98,7 @@ for (const match of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
   if (/\btarget=["']_blank["']/i.test(attributes) && !/\brel=["'][^"']*noopener/i.test(attributes)) fail('Link em nova aba sem rel=noopener');
 }
 for (const attr of ['aria-controls', 'aria-labelledby', 'aria-describedby']) {
-  const pattern = new RegExp('\\\\b' + attr + '=["\\x27]([^"\\x27]+)["\\x27]', 'g');
+  const pattern = new RegExp('\\b' + attr + '=["\\x27]([^"\\x27]+)["\\x27]', 'g');
   for (const match of html.matchAll(pattern)) {
     for (const id of match[1].split(/\s+/)) if (!idSet.has(id)) fail(attr + ' aponta para ID inexistente: ' + id);
   }
