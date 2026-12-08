@@ -29,7 +29,9 @@ git diff --check
 ```
 
 ## Publicação na Vercel
-Importe o repositório na Vercel usando **Other** como framework, sem comando de build e com a raiz do projeto como diretório de saída. O `vercel.json` aplica cabeçalhos HTTP de segurança.
+Importe o repositório na Vercel usando **Other** como framework, sem comando de build e com a raiz do projeto como diretório de saída. O `vercel.json` aplica cabeçalhos HTTP de segurança. O projeto não exige variáveis de ambiente nem etapa de build.
+
+Antes de divulgar, confirme o domínio definitivo, teste a implantação publicada em celular e desktop e valide os cabeçalhos HTTP no domínio real. Os metadados permitem indexação e prévias sociais básicas; não foi definido um endereço canônico nem uma imagem social porque o domínio e a identidade final ainda precisam ser confirmados.
 
 ## Segurança e privacidade
 - Política CSP restritiva; scripts, estilos e recursos locais.
