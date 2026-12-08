@@ -78,7 +78,7 @@ if (!csp.includes("default-src 'none'") || !csp.includes("frame-ancestors 'none'
 }
 if (/unsafe-inline|unsafe-eval/.test(csp)) fail('CSP HTTP contém exceção insegura');
 const productionIndexRule = config.headers?.find(rule => rule.has?.some(condition => condition.type === 'host' && condition.value === 'volta-cola.vercel.app'));
-if (!productionIndexRule?.headers?.some(header => header.key === 'X-Robots-Tag' && /index,\\s*follow/i.test(header.value))) fail('Indexação deve ser liberada somente no domínio de produção');
+if (!productionIndexRule?.headers?.some(header => header.key === 'X-Robots-Tag' && /index,\s*follow/i.test(header.value))) fail('Indexação deve ser liberada somente no domínio de produção');
 if (headers.some(header => header.key === 'X-Robots-Tag')) fail('X-Robots-Tag não deve ser aplicado globalmente aos previews');
 
 if (failures.length) {
