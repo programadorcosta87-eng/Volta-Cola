@@ -3,7 +3,9 @@
 Projeto fictício e independente para portfólio. VOLTA Cola não representa uma marca real. O site é estático, sem backend, banco de dados, formulários, login ou coleta intencional de dados.
 
 ## Estrutura
-- `index.html`: conteúdo semântico, SVGs originais e CSP de fallback.
+- `index.html`: conteúdo semântico, SVGs originais, SEO e CSP de fallback.
+- `favicon.svg`: ícone vetorial da marca.
+- `robots.txt`: instruções públicas de rastreamento.
 - `styles.css`: identidade visual, responsividade, foco visível e movimento reduzido.
 - `script.js`: menu acessível, progresso de rolagem, botão de topo, reveal, parallax, contadores e tilt.
 - `vercel.json`: cabeçalhos HTTP de segurança.
@@ -31,7 +33,7 @@ git diff --check
 ## Publicação na Vercel
 Importe o repositório na Vercel usando **Other** como framework, sem comando de build e com a raiz do projeto como diretório de saída. O `vercel.json` aplica cabeçalhos HTTP de segurança. O projeto não exige variáveis de ambiente nem etapa de build.
 
-Antes de divulgar, confirme o domínio definitivo, teste a implantação publicada em celular e desktop e valide os cabeçalhos HTTP no domínio real. Os metadados permitem indexação e prévias sociais básicas; não foi definido um endereço canônico nem uma imagem social porque o domínio e a identidade final ainda precisam ser confirmados.
+O domínio de produção atual é `https://volta-cola.vercel.app/` e está definido como URL canônica. O site publica instruções de rastreamento, metadados Open Graph e Twitter, favicon SVG e cabeçalho explícito de indexação. Uma imagem social personalizada ainda não foi definida. Teste a implantação publicada em celular e desktop após cada alteração.
 
 ## Segurança e privacidade
 - Política CSP restritiva; scripts, estilos e recursos locais.
