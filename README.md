@@ -98,9 +98,7 @@ O workflow em `.github/workflows/quality.yml` executa as verificações em pushe
 
 ## 🌐 Publicação
 
-O projeto está hospedado na Vercel:
-
-**[https://volta-cola.vercel.app/](https://volta-cola.vercel.app/)**
+O projeto está hospedado na Vercel. A demonstração está disponível no link do início deste README.
 
 Para publicar uma cópia:
 
