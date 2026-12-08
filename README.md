@@ -36,7 +36,7 @@ Importe o repositório na Vercel usando **Other** como framework, sem comando de
 O domínio de produção atual é `https://volta-cola.vercel.app/` e está definido como URL canônica. O site publica instruções de rastreamento, metadados Open Graph e Twitter, favicon SVG e cabeçalho explícito de indexação. Uma imagem social personalizada ainda não foi definida. Teste a implantação publicada em celular e desktop após cada alteração.
 
 ## Segurança e privacidade
-- Política CSP restritiva; scripts, estilos e recursos locais.
+- Política CSP restritiva; scripts e recursos locais. Estilos inline são permitidos porque animações, barra de progresso e inclinação atualizam propriedades CSS por JavaScript; código JavaScript inline continua bloqueado.
 - Cabeçalhos contra MIME sniffing, clickjacking e vazamento de referrer.
 - Sem `eval()`, `innerHTML`, formulários, cookies, armazenamento local ou requisições externas no código atual.
 - Geolocalização, câmera e microfone permanecem desativados.
