@@ -2,6 +2,9 @@
 (() => {
   'use strict';
 
+  // O conteúdo permanece visível caso o JavaScript esteja desativado ou falhe.
+  document.documentElement.classList.add('js');
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
@@ -33,7 +36,8 @@
 
   burger.addEventListener('click', () => setMenu(!menuIsOpen()));
   links.addEventListener('click', event => {
-    if (event.target.closest('a')) setMenu(false, false);
+    if (event.target.closest('a')) setMenu(false);
+    else if (event.target === links) setMenu(false);
   });
   document.addEventListener('keydown', event => {
     if (!menuIsOpen()) return;
