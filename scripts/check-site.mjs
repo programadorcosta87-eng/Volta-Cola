@@ -1,0 +1,77 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const failures = [];
+const fail = message => failures.push(message);
+const html = readFileSync('index.html', 'utf8');
+const js = readFileSync('script.js', 'utf8');
+const css = readFileSync('styles.css', 'utf8');
+let config;
+
+try {
+  config = JSON.parse(readFileSync('vercel.json', 'utf8'));
+} catch {
+  fail('vercel.json não contém JSON válido');
+  config = {};
+}
+
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+if (duplicates.length) fail('IDs duplicados: ' + [...new Set(duplicates)].join(', '));
+
+const idSet = new Set(ids);
+for (const match of html.matchAll(/\bhref=["']#([^"']+)["']/g)) {
+  if (!idSet.has(match[1])) fail('Âncora sem destino: #' + match[1]);
+}
+for (const match of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)=["']([^"']+)["'][^>]*>/g)) {
+  const path = match[1];
+  if (/^(?:https?:)?\/\//i.test(path) || path.startsWith('data:') || path.startsWith('#')) continue;
+  const localPath = path.split(/[?#]/)[0];
+  if (localPath && !existsSync(resolve(localPath))) fail('Recurso local ausente: ' + path);
+}
+for (const match of js.matchAll(/\$\('#([^']+)'\)/g)) {
+  if (!idSet.has(match[1])) fail('Seletor JavaScript sem elemento HTML: #' + match[1]);
+}
+
+if (!/<html\s+lang=["']pt-BR["']/i.test(html)) fail('Idioma do documento deve ser pt-BR');
+if (!/<meta\s+name=["']viewport["']/i.test(html)) fail('Meta viewport ausente');
+if (!/<meta\s+name=["']description["']/i.test(html)) fail('Meta description ausente');
+if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) fail('A página está marcada como noindex');
+if (!html.includes('property="og:title"') || !html.includes('property="og:description"')) fail('Metadados Open Graph incompletos');
+if (!html.includes('Content-Security-Policy')) fail('CSP meta ausente');
+if (!html.includes('class="skip-link"')) fail('Link para pular ao conteúdo ausente');
+if (/\beval\s*\(|\.innerHTML\b/.test(js)) fail('Uso de eval ou innerHTML detectado');
+if (!js.includes('prefers-reduced-motion')) fail('Tratamento de movimento reduzido ausente');
+if (!css.includes('prefers-reduced-motion')) fail('CSS de movimento reduzido ausente');
+
+/* Evita regressão: querySelector retorna um elemento, não uma coleção iterável. */
+if (!/const\s+parallaxElements\s*=\s*\$\$\(/.test(js)) fail('Parallax deve usar querySelectorAll');
+if (!/parallaxElements\.forEach\(/.test(js)) fail('Loop dos elementos de parallax ausente');
+if (/const\s+parallax\s*=\s*\$\(/.test(js)) fail('Parallax usa querySelector singular');
+if (!/aria-expanded/.test(js) || !/Escape/.test(js)) fail('Controles essenciais de acessibilidade do menu ausentes');
+
+const headers = config.headers?.flatMap(item => item.headers || []) || [];
+for (const name of [
+  'Content-Security-Policy',
+  'X-Content-Type-Options',
+  'X-Frame-Options',
+  'Referrer-Policy',
+  'Permissions-Policy',
+  'Strict-Transport-Security',
+  'Cross-Origin-Opener-Policy',
+  'Cross-Origin-Resource-Policy'
+]) {
+  if (!headers.some(header => header.key === name)) fail('Cabeçalho de segurança ausente: ' + name);
+}
+const csp = headers.find(header => header.key === 'Content-Security-Policy')?.value || '';
+if (!csp.includes("default-src 'none'") || !csp.includes("frame-ancestors 'none'")) {
+  fail('CSP HTTP deve bloquear por padrão e impedir enquadramento');
+}
+if (/unsafe-inline|unsafe-eval/.test(csp)) fail('CSP HTTP contém exceção insegura');
+
+if (failures.length) {
+  for (const failure of failures) console.error('FAIL:', failure);
+  process.exitCode = 1;
+} else {
+  console.log('OK: HTML, IDs, âncoras, recursos, seletores JS, SEO, CSP, cabeçalhos, menu e parallax.');
+}
