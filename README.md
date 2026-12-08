@@ -9,7 +9,8 @@ Projeto fictício e independente para portfólio. VOLTA Cola não representa uma
 - `styles.css`: identidade visual, responsividade, foco visível e movimento reduzido.
 - `script.js`: menu acessível, progresso de rolagem, botão de topo, reveal, parallax, contadores e tilt.
 - `vercel.json`: cabeçalhos HTTP de segurança.
-- `scripts/check-site.mjs`: verificações estáticas locais e na CI.
+- `scripts/check-site.mjs`: verificações estáticas locais e na CI, incluindo referências ARIA, nomes acessíveis, botões, imagens, integridade CSS e recursos externos.
+- CI com permissões mínimas, Actions fixadas por SHA, cancelamento de execuções obsoletas e limite de tempo.
 - `.github/workflows/quality.yml`: verificações automáticas em push e pull request.
 
 ## Executar localmente

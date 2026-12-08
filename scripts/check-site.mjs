@@ -86,6 +86,28 @@ const productionIndexRule = config.headers?.find(rule => rule.has?.some(conditio
 if (!productionIndexRule?.headers?.some(header => header.key === 'X-Robots-Tag' && /index,\s*follow/i.test(header.value))) fail('Indexação deve ser liberada somente no domínio de produção');
 if (headers.some(header => header.key === 'X-Robots-Tag')) fail('X-Robots-Tag não deve ser aplicado globalmente aos previews');
 
+
+/* Regressões adicionais de acessibilidade e estrutura. */
+for (const match of html.matchAll(/<button\b([^>]*)>/gi)) {
+  if (!/\btype=["'](?:button|submit|reset)["']/i.test(match[1])) fail('Botão sem atributo type explícito');
+}
+for (const match of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+  const attributes = match[1];
+  const content = match[2].replace(/<svg[\s\S]*?<\/svg>/gi, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+  if (!content && !/\baria-label=["'][^"']+["']/i.test(attributes)) fail('Link sem nome acessível');
+  if (/\btarget=["']_blank["']/i.test(attributes) && !/\brel=["'][^"']*noopener/i.test(attributes)) fail('Link em nova aba sem rel=noopener');
+}
+for (const attr of ['aria-controls', 'aria-labelledby', 'aria-describedby']) {
+  const pattern = new RegExp('\\\\b' + attr + '=["\\x27]([^"\\x27]+)["\\x27]', 'g');
+  for (const match of html.matchAll(pattern)) {
+    for (const id of match[1].split(/\s+/)) if (!idSet.has(id)) fail(attr + ' aponta para ID inexistente: ' + id);
+  }
+}
+const cssWithoutComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
+if ((cssWithoutComments.match(/{/g) || []).length !== (cssWithoutComments.match(/}/g) || []).length) fail('CSS contém blocos de regras desbalanceados');
+if (/https?:\/\//i.test(cssWithoutComments)) fail('CSS contém dependência externa; recursos devem ser locais');
+if (/<(?:img|source)\b(?![^>]*\balt=)[^>]*>/i.test(html)) fail('Imagem sem atributo alt');
+
 if (failures.length) {
   for (const failure of failures) console.error('FAIL:', failure);
   process.exitCode = 1;
