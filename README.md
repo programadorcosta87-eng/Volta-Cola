@@ -1,53 +1,138 @@
-# VOLTA Cola — landing page demonstrativa
+# VOLTA Cola ⚡
 
-Projeto fictício e independente para portfólio. VOLTA Cola não representa uma marca real. O site é estático, sem backend, banco de dados, formulários, login ou coleta intencional de dados.
+Landing page conceitual de uma marca fictícia de refrigerante, desenvolvida como projeto independente de portfólio. O projeto apresenta uma identidade visual própria, composições vetoriais em SVG e uma experiência responsiva com animações leves — sem backend e sem dependências de terceiros.
 
-## Estrutura
-- `index.html`: conteúdo semântico, SVGs originais, SEO e CSP de fallback.
-- `favicon.svg`: ícone vetorial da marca.
-- `robots.txt`: instruções públicas de rastreamento.
-- `styles.css`: identidade visual, responsividade, foco visível e movimento reduzido.
-- `script.js`: menu acessível, progresso de rolagem, botão de topo, reveal, parallax, contadores e tilt.
-- `vercel.json`: cabeçalhos HTTP de segurança.
-- `scripts/check-site.mjs`: verificações estáticas locais e na CI, incluindo referências ARIA, nomes acessíveis, botões, imagens, integridade CSS e recursos externos.
-- CI com permissões mínimas, Actions fixadas por SHA, cancelamento de execuções obsoletas e limite de tempo.
-- `.github/workflows/quality.yml`: verificações automáticas em push e pull request.
+<p align="center">
+  <a href="https://volta-cola.vercel.app/"><strong>Ver demonstração ao vivo</strong></a>
+  ·
+  <a href="https://github.com/programadorcosta87-eng/Volta-Cola">Código-fonte</a>
+</p>
 
-## Executar localmente
-Abra `index.html` diretamente ou execute:
+> **Aviso:** VOLTA Cola é uma marca fictícia, criada exclusivamente para fins demonstrativos e de portfólio. Não representa um produto comercial nem possui vínculo com empresas ou marcas existentes. Textos, estatísticas e características dos produtos são conceituais.
 
-```sh
+## ✨ Visão geral
+
+A página foi construída como uma experiência de apresentação de marca, com navegação por seções e elementos visuais feitos para o próprio projeto.
+
+- **Identidade visual original:** paleta escura, acentos vibrantes, tipografia expressiva e ilustrações vetoriais.
+- **Produtos conceituais:** quatro sabores — Original, Noir, Zero Açúcar e Cereja.
+- **Seções editoriais:** apresentação da marca, produtos, experiência, campanha e galeria.
+- **Interações:** menu móvel, indicador de progresso de rolagem, botão de voltar ao topo, animações de entrada, parallax, contadores e efeito tilt nos cartões.
+- **Responsividade:** layout adaptado para dispositivos móveis e telas maiores.
+- **Acessibilidade:** estrutura semântica, nomes acessíveis, navegação por teclado, link para pular ao conteúdo e respeito à preferência por movimento reduzido.
+- **Privacidade:** site estático, sem formulários, login, banco de dados ou coleta intencional de dados dos visitantes.
+
+## 🛠️ Tecnologias
+
+- HTML5
+- CSS3
+- JavaScript (Vanilla)
+- SVG
+- Node.js para verificações locais e automação de qualidade
+- GitHub Actions para integração contínua
+- Vercel para hospedagem
+
+Não há dependências npm necessárias para executar ou validar o site.
+
+## 📁 Estrutura do projeto
+
+```text
+Volta-Cola/
+├── .github/
+│   └── workflows/
+│       └── quality.yml       # Verificações automáticas no GitHub Actions
+├── scripts/
+│   └── check-site.mjs        # Validações estáticas do site
+├── favicon.svg               # Ícone vetorial
+├── index.html                # Estrutura, conteúdo e metadados
+├── robots.txt                # Orientações para rastreadores
+├── script.js                 # Interações e animações
+├── styles.css                # Estilos e responsividade
+├── vercel.json               # Cabeçalhos HTTP e políticas de segurança
+└── README.md
+```
+
+## 🚀 Executar localmente
+
+### Pré-requisitos
+
+- Python 3 (para o servidor local) ou outro servidor HTTP estático.
+- Node.js 20 ou superior (somente para executar as verificações).
+
+### Iniciar
+
+Clone o repositório e entre na pasta:
+
+```bash
+git clone https://github.com/programadorcosta87-eng/Volta-Cola.git
+cd Volta-Cola
+```
+
+Inicie um servidor HTTP simples:
+
+```bash
 python3 -m http.server 8080
 ```
 
-Acesse http://localhost:8080.
+Abra [http://localhost:8080](http://localhost:8080) no navegador.
 
-## Verificações
-Requer Node.js 20 ou superior; nenhuma dependência npm é necessária:
+> Também é possível abrir o arquivo `index.html` diretamente, mas o uso de um servidor HTTP local representa melhor o ambiente de hospedagem.
 
-```sh
+## ✅ Verificações e qualidade
+
+O projeto inclui verificações automatizadas, sem instalação de pacotes adicionais:
+
+```bash
+# Verificar a sintaxe do JavaScript
 node --check script.js
+
+# Validar estrutura, referências, acessibilidade básica,
+# metadados, recursos locais e políticas de segurança
 node scripts/check-site.mjs
+
+# Verificar espaços em branco e erros no diff
 git diff --check
 ```
 
-## Publicação na Vercel
-Importe o repositório na Vercel usando **Other** como framework, sem comando de build e com a raiz do projeto como diretório de saída. O `vercel.json` aplica cabeçalhos HTTP de segurança. O projeto não exige variáveis de ambiente nem etapa de build.
+O workflow em `.github/workflows/quality.yml` executa as verificações em pushes para as branches configuradas e em pull requests direcionados à `main`. O job utiliza permissões mínimas, limite de execução e versões de Actions fixadas por SHA.
 
-O domínio de produção atual é `https://volta-cola.vercel.app/` e está definido como URL canônica. O site publica instruções de rastreamento, metadados Open Graph e Twitter, favicon SVG e cabeçalho explícito de indexação. Uma imagem social personalizada ainda não foi definida. Teste a implantação publicada em celular e desktop após cada alteração.
+## 🌐 Publicação
 
-## Segurança e privacidade
-- Política CSP restritiva; scripts e recursos locais. Estilos inline são permitidos porque animações, barra de progresso e inclinação atualizam propriedades CSS por JavaScript; código JavaScript inline continua bloqueado.
-- Cabeçalhos contra MIME sniffing, clickjacking e vazamento de referrer.
-- Sem `eval()`, `innerHTML`, formulários, cookies, armazenamento local ou requisições externas no código atual.
-- Geolocalização, câmera e microfone permanecem desativados.
-- Nunca inclua credenciais, tokens, arquivos `.env`, dados pessoais ou URLs de sessões privadas no repositório ou em mensagens de commit.
-- O histórico Git deve ser tratado como público e permanente. Se uma URL privada ou credencial já foi publicada, revogue/reinicie o acesso correspondente; remover o texto de um arquivo atual não apaga versões antigas.
+O projeto está hospedado na Vercel:
 
-## Conteúdo demonstrativo
-Estatísticas e alegações de produto são fictícias e estão identificadas como demonstração. Links de redes sociais, contato, termos e política de privacidade não são apresentados como destinos funcionais enquanto não existirem URLs e documentos reais.
+**[https://volta-cola.vercel.app/](https://volta-cola.vercel.app/)**
 
-## Personalização
-- Cores: variáveis em `:root` em `styles.css`.
-- Latas: classes `.can-original`, `.can-noir`, `.can-zero` e `.can-cherry`.
-- Textos e seções: `index.html`.
+Para publicar uma cópia:
+
+1. Importe o repositório na Vercel.
+2. Selecione **Other** como framework, caso a detecção automática não seja adequada.
+3. Mantenha a raiz do repositório como diretório do projeto.
+4. Não é necessário comando de build nem diretório de saída específico.
+5. Faça o deploy e valide a versão publicada em dispositivos móveis e desktop.
+
+O projeto não exige variáveis de ambiente. O arquivo `vercel.json` configura cabeçalhos HTTP de segurança. O domínio canônico e os metadados de compartilhamento estão definidos para a demonstração publicada; ajuste-os caso publique em outro domínio.
+
+## 🔐 Segurança e privacidade
+
+- Política de Segurança de Conteúdo (CSP) restritiva, com scripts locais e sem JavaScript inline.
+- Cabeçalhos HTTP para proteção contra MIME sniffing, clickjacking e exposição desnecessária de informações de referência.
+- Políticas de permissões que mantêm câmera, microfone e geolocalização desativados.
+- Sem `eval()`, `innerHTML`, cookies, armazenamento local, formulários ou chamadas externas no código atual.
+- Nenhuma credencial ou variável de ambiente é necessária.
+
+**Importante:** não adicione tokens, senhas, credenciais, arquivos `.env`, dados pessoais ou URLs privadas ao repositório. Considere o histórico Git público e permanente; se uma credencial for publicada por engano, revogue-a e gere outra.
+
+## 🎨 Personalização
+
+- **Cores e aparência:** variáveis e regras em `styles.css`.
+- **Conteúdo e seções:** `index.html`.
+- **Interações:** `script.js`.
+- **Ilustrações das latas:** símbolos SVG no início de `index.html), com variações de estilo controladas por classes como `.can-original`, `.can-noir`, `.can-zero` e `.can-cherry`.
+
+## 📌 Estado do projeto
+
+Projeto demonstrativo estático. Os links de redes sociais, contato, termos e política de privacidade não são destinos funcionais e permanecem identificados como não configurados. Não interprete os textos, números ou atributos dos sabores como informações de um produto real.
+
+---
+
+Desenvolvido de forma independente para fins de estudo, experimentação visual e portfólio.
