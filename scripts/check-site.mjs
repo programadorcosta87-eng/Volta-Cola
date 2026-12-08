@@ -26,7 +26,7 @@ for (const match of html.matchAll(/\bhref=["']#([^"']+)["']/g)) {
 for (const match of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)=["']([^"']+)["'][^>]*>/g)) {
   const path = match[1];
   if (/^(?:https?:)?\/\//i.test(path) || path.startsWith('data:') || path.startsWith('#')) continue;
-  const localPath = path.split(/[?#]/)[0];
+  const localPath = path.split(/[?#]/)[0].replace(/^\\/+/, '');
   if (localPath && !existsSync(resolve(localPath))) fail('Recurso local ausente: ' + path);
 }
 for (const match of js.matchAll(/\$\('#([^']+)'\)/g)) {
