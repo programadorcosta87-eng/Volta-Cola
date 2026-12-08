@@ -68,8 +68,7 @@ for (const name of [
   'Permissions-Policy',
   'Strict-Transport-Security',
   'Cross-Origin-Opener-Policy',
-  'Cross-Origin-Resource-Policy',
-  'X-Robots-Tag'
+  'Cross-Origin-Resource-Policy'
 ]) {
   if (!headers.some(header => header.key === name)) fail('Cabeçalho de segurança ausente: ' + name);
 }
@@ -78,7 +77,9 @@ if (!csp.includes("default-src 'none'") || !csp.includes("frame-ancestors 'none'
   fail('CSP HTTP deve bloquear por padrão e impedir enquadramento');
 }
 if (/unsafe-inline|unsafe-eval/.test(csp)) fail('CSP HTTP contém exceção insegura');
-if (!headers.some(header => header.key === 'X-Robots-Tag' && /index,\s*follow/i.test(header.value))) fail('Cabeçalho X-Robots-Tag deve permitir indexação');
+const productionIndexRule = config.headers?.find(rule => rule.has?.some(condition => condition.type === 'host' && condition.value === 'volta-cola.vercel.app'));
+if (!productionIndexRule?.headers?.some(header => header.key === 'X-Robots-Tag' && /index,\\s*follow/i.test(header.value))) fail('Indexação deve ser liberada somente no domínio de produção');
+if (headers.some(header => header.key === 'X-Robots-Tag')) fail('X-Robots-Tag não deve ser aplicado globalmente aos previews');
 
 if (failures.length) {
   for (const failure of failures) console.error('FAIL:', failure);
