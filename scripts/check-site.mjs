@@ -40,10 +40,10 @@ if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) fail('A pá
 if (!html.includes('property="og:title"') || !html.includes('property="og:description"')) fail('Metadados Open Graph incompletos');
 if (!html.includes('Content-Security-Policy')) fail('CSP meta ausente');
 if (!html.includes('class="skip-link"')) fail('Link para pular ao conteúdo ausente');
-if (!/<main\\b[^>]*\\bid=[\"']top[\"'][^>]*\\btabindex=[\"']-1[\"']/i.test(html)) fail('Destino do link de pular deve receber foco');
-if (!/document\\.documentElement\\.classList\\.add\\(['\"]js['\"]\\)/.test(js)) fail('Classe JS para revelar conteúdo progressivamente ausente');
-if (!/\\.js \\.reveal\\{/.test(css) || !/\\.js \\.reveal\\.in\\{/.test(css)) fail('Conteúdo não pode depender de JavaScript para ficar visível');
-if (!/links\\.addEventListener\\(['\"]click['\"]/.test(js)) fail('Fechamento do menu após ativação de link ausente');
+if (!/<main\b[^>]*\bid=[\"']top[\"'][^>]*\btabindex=[\"']-1[\"']/i.test(html)) fail('Destino do link de pular deve receber foco');
+if (!/document\.documentElement\.classList\.add\(['\"]js['\"]\)/.test(js)) fail('Classe JS para revelar conteúdo progressivamente ausente');
+if (!/\.js \.reveal\{/.test(css) || !/\.js \.reveal\.in\{/.test(css)) fail('Conteúdo não pode depender de JavaScript para ficar visível');
+if (!/links\.addEventListener\(['\"]click['\"]/.test(js)) fail('Fechamento do menu após ativação de link ausente');
 if (/\beval\s*\(|\.innerHTML\b/.test(js)) fail('Uso de eval ou innerHTML detectado');
 if (!js.includes('prefers-reduced-motion')) fail('Tratamento de movimento reduzido ausente');
 if (!css.includes('prefers-reduced-motion')) fail('CSS de movimento reduzido ausente');
