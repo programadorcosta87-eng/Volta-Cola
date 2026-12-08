@@ -1,3 +1,4 @@
+html{overflow-x:clip}
 /* VOLTA Cola — marca fictícia, projeto de portfólio */
 :root{
   --blue:#0b3dff; --blue-deep:#06124a; --navy:#030a2b; --red:#e4152b;
@@ -80,7 +81,7 @@ h2{font-size:clamp(2.2rem,5vw,4.2rem)}
 .orb-blue{width:46vw;height:46vw;right:-8vw;top:-10vw;background:#1f5bff;opacity:.55}
 .orb-red{width:30vw;height:30vw;left:-6vw;bottom:-8vw;background:var(--red);opacity:.45}
 .grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
-.hero-inner{position:relative;width:100%;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2rem}
+.hero-inner{position:relative;min-width:0;width:100%;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2rem}
 .hero h1{font-size:clamp(3.4rem,10vw,8.5rem);text-transform:uppercase;margin-bottom:1.5rem}
 .cta-row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
 .hero-stage{position:relative;height:min(70vh,640px);display:flex;align-items:center;justify-content:center}
@@ -203,6 +204,8 @@ h2{font-size:clamp(2.2rem,5vw,4.2rem)}
   .t-a{grid-column:span 2}
 }
 @media (max-width:760px){
+  .hero-inner{grid-template-columns:minmax(0,1fr)}
+  .hero-copy,.hero-stage{min-width:0}
   /* Sem JS, os links continuam acessíveis em uma faixa horizontal rolável. */
   .nav-links{max-width:calc(100vw - 120px);gap:.75rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
   .nav-links::-webkit-scrollbar{display:none}
