@@ -59,7 +59,7 @@ if (!/parallaxElements\.forEach\(/.test(js)) fail('Loop dos elementos de paralla
 if (/const\s+parallax\s*=\s*\$\(/.test(js)) fail('Parallax usa querySelector singular');
 if (!/aria-expanded/.test(js) || !/Escape/.test(js)) fail('Controles essenciais de acessibilidade do menu ausentes');
 
-const headers = config.headers?.flatMap(item => item.headers || []) || [];
+const headers = config.headers?.filter(item => !item.has && !item.missing).flatMap(item => item.headers || []) || [];
 for (const name of [
   'Content-Security-Policy',
   'X-Content-Type-Options',
