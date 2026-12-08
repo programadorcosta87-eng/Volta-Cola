@@ -42,7 +42,7 @@ if (!html.includes('Content-Security-Policy')) fail('CSP meta ausente');
 if (!html.includes('class="skip-link"')) fail('Link para pular ao conteúdo ausente');
 if (!/<main\b[^>]*\bid=[\"']top[\"'][^>]*\btabindex=[\"']-1[\"']/i.test(html)) fail('Destino do link de pular deve receber foco');
 if (!/document\.documentElement\.classList\.add\(['\"]js['\"]\)/.test(js)) fail('Classe JS para revelar conteúdo progressivamente ausente');
-if (js.indexOf("document.documentElement.classList.add('js')") < js.indexOf('})();') - 160) fail('Classe JS deve ser ativada somente após a inicialização');
+if (!/document\\.documentElement\\.classList\\.add\\(['\"]js['\"]\\);\\s*\\}\\)\\(\\);\\s*$/.test(js)) fail('Classe JS deve ser ativada somente após a inicialização');
 if (!/\.js \.nav-links\\{position:fixed/.test(css) || !/\.nav-links\\{max-width:calc\(100vw - 120px\)/.test(css)) fail('Navegação móvel deve funcionar com e sem JavaScript');
 if (!/\.js \.reveal\{/.test(css) || !/\.js \.reveal\.in\{/.test(css)) fail('Conteúdo não pode depender de JavaScript para ficar visível');
 if (!/links\.addEventListener\(['\"]click['\"]/.test(js)) fail('Fechamento do menu após ativação de link ausente');
